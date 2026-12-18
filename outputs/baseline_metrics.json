@@ -1,0 +1,184 @@
+{
+  "dataset_stats": {
+    "raw_rows": 101766,
+    "raw_unique_patients": 71518,
+    "rows_after_hospice_death_filter": 99343,
+    "excluded_encounters": 2423,
+    "unique_patients_final": 69990,
+    "positive_rate_overall": 0.11388824577474005,
+    "positive_count_overall": 11314,
+    "missingness_pct_nonzero": {
+      "weight": 96.86,
+      "medical_specialty": 49.08,
+      "payer_code": 39.56,
+      "race": 2.23,
+      "diag_3": 1.4,
+      "diag_2": 0.35,
+      "diag_1": 0.02
+    },
+    "dropped_cols_gt_50pct_missing": [
+      "weight"
+    ],
+    "numeric_cols": [
+      "time_in_hospital",
+      "num_lab_procedures",
+      "num_procedures",
+      "num_medications",
+      "number_outpatient",
+      "number_emergency",
+      "number_inpatient",
+      "number_diagnoses"
+    ],
+    "categorical_cols": [
+      "race",
+      "gender",
+      "age",
+      "admission_type_id",
+      "discharge_disposition_id",
+      "admission_source_id",
+      "payer_code",
+      "medical_specialty",
+      "diag_1",
+      "diag_2",
+      "diag_3",
+      "max_glu_serum",
+      "A1Cresult",
+      "metformin",
+      "repaglinide",
+      "nateglinide",
+      "chlorpropamide",
+      "glimepiride",
+      "acetohexamide",
+      "glipizide",
+      "glyburide",
+      "tolbutamide",
+      "pioglitazone",
+      "rosiglitazone",
+      "acarbose",
+      "miglitol",
+      "troglitazone",
+      "tolazamide",
+      "examide",
+      "citoglipton",
+      "insulin",
+      "glyburide-metformin",
+      "glipizide-metformin",
+      "glimepiride-pioglitazone",
+      "metformin-rosiglitazone",
+      "metformin-pioglitazone",
+      "change",
+      "diabetesMed"
+    ],
+    "n_features_after_ohe": 272,
+    "splits": {
+      "train": {
+        "rows": 69635,
+        "patients": 48993,
+        "pos_count": 7909,
+        "pos_rate": 0.1136
+      },
+      "val": {
+        "rows": 14810,
+        "patients": 10498,
+        "pos_count": 1710,
+        "pos_rate": 0.1155
+      },
+      "test": {
+        "rows": 14898,
+        "patients": 10499,
+        "pos_count": 1695,
+        "pos_rate": 0.1138
+      }
+    }
+  },
+  "metrics": {
+    "LogisticRegression": {
+      "default_0.50": {
+        "threshold": 0.5,
+        "pr_auc": 0.2187,
+        "roc_auc": 0.6691,
+        "macro_f1": 0.5336,
+        "pos_precision": 0.1877,
+        "pos_recall": 0.5567,
+        "pos_f1": 0.2808,
+        "neg_precision": 0.9222,
+        "neg_recall": 0.6856,
+        "confusion_matrix": [
+          [
+            8981,
+            4119
+          ],
+          [
+            758,
+            952
+          ]
+        ]
+      },
+      "val_tuned_macro_f1": {
+        "threshold": 0.59,
+        "pr_auc": 0.2187,
+        "roc_auc": 0.6691,
+        "macro_f1": 0.5796,
+        "pos_precision": 0.2356,
+        "pos_recall": 0.3357,
+        "pos_f1": 0.2769,
+        "neg_precision": 0.9082,
+        "neg_recall": 0.8579,
+        "confusion_matrix": [
+          [
+            11238,
+            1862
+          ],
+          [
+            1136,
+            574
+          ]
+        ]
+      }
+    },
+    "RandomForest": {
+      "default_0.50": {
+        "threshold": 0.5,
+        "pr_auc": 0.2111,
+        "roc_auc": 0.661,
+        "macro_f1": 0.5056,
+        "pos_precision": 0.4233,
+        "pos_recall": 0.0404,
+        "pos_f1": 0.0737,
+        "neg_precision": 0.888,
+        "neg_recall": 0.9928,
+        "confusion_matrix": [
+          [
+            13006,
+            94
+          ],
+          [
+            1641,
+            69
+          ]
+        ]
+      },
+      "val_tuned_macro_f1": {
+        "threshold": 0.33,
+        "pr_auc": 0.2111,
+        "roc_auc": 0.661,
+        "macro_f1": 0.5766,
+        "pos_precision": 0.2362,
+        "pos_recall": 0.2994,
+        "pos_f1": 0.2641,
+        "neg_precision": 0.9052,
+        "neg_recall": 0.8736,
+        "confusion_matrix": [
+          [
+            11444,
+            1656
+          ],
+          [
+            1198,
+            512
+          ]
+        ]
+      }
+    }
+  }
+}
